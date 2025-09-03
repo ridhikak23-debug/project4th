@@ -1,0 +1,6 @@
+size
+num_dll
+num_sections
+entropy
+api_calls
+is_signed

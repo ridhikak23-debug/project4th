@@ -1,0 +1,862 @@
+training:
+
+
+3:2,2:1,1:1
+
+3,3,2,1
+
+
+a=[1,0,1,0,1,1]
+a=[0,0,1,1,1,1]
+i=0
+j=0
+for i in range(len(a)):
+    if a[i]==0:
+        a[j]=0
+        j+=1
+print(a)
+for i in range(j,len(a)):
+    a[i]=1
+print(a)
+
+// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {1,0,1,0,1,1};
+        int i=0;
+        int j=arr.length-1;
+        while(i<j) {
+            if(arr[i]==1 && arr[j]==0) {
+                int temp=arr[i];
+                arr[i]=arr[j];
+                arr[j]=temp;
+            }
+            if(arr[i]==0) {
+                i++;
+            }
+            if(arr[j]==1) {
+                j--;
+            }
+        }
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+
+
+
+
+--------------------------------------------------------------------------------------
+==========================================================================================================
+03-01-2025
+
+===========================================================================================================
+---------------------------------------------------------------------------------------
+
+largest element in array:
+(gfg):
+brute force is 
+Arrays.sort(arr)
+return arr.length-1
+
+
+optimal solution 
+1:
+for lopp finding the max
+int a = arr[0];
+for(int i=1;i<arr.length;i++) {
+a = Math.max(a,arr[i])
+return a;
+}
+
+
+2:
+int temp =-1
+for(int i:arr) {
+if(i>temp) {
+temp=i;
+}
+return temp;
+
+
+
+ARRAY IS SORTED OR NOT:
+ f=0;
+n=arr.length;
+for(int i=1;i<n;i++) {
+if(arr[i]<arr[i-1]) {
+return false;
+}}
+return true;
+
+
+
+// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {1,2,7,4};
+        System.out.print(check(arr));
+    }
+    public static boolean check(int[] arr) {
+        //int f=0;
+        for(int i=1;i<arr.length;i++) {
+            if(arr[i]<arr[i-1]) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+------------------------------
+// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {1,2,7,4};
+        System.out.print(check(arr));
+    }
+    public static boolean check(int[] arr) {
+        int a = -1;
+        for(int i:arr) {
+            if(a<i) {
+                a=i;
+            }
+            else {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+
+
+-------------------------------------------------
+
+Missing number(leetcode-268)
+
+
+leetcode:
+class Solution {
+    public int missingNumber(int[] arr) {
+    Arrays.sort(arr);
+    int[] num = new int[arr.length];
+    int k=0;
+    int i=0;
+    while(i<arr.length) {
+        int a=1;
+        for(int j=0;j<arr.length;j++) {
+            if(arr[i]==arr[j] && i!=j) {
+                a++;
+            }
+        }
+        if(a==1) {
+            num[k++]=arr[i];
+            i++;
+        }
+        else {
+            i+=a;
+        }
+    }
+    int z=0;
+    for(int y=0;y<num.length;y++) {
+        if(y!=num[y]) {
+            return y;
+        }
+        z++;
+    }
+    return z;
+    }
+
+}
+
+
+optimal:
+
+class Solution {
+    public int missingNumber(int[] arr) {
+    int sum1=0;
+    int sum2=0;
+    for(int i=0;i<arr.length;i++) {
+        sum1+=arr[i];
+    }
+    for(int j=0;j<=arr.length;j++) {
+        sum2+=j;
+    }
+    return sum2-sum1;
+    }
+
+}
+
+----------------------------------------------------
+
+Sorted array seachr(geeksforgeeks):
+
+using linear search
+class Solution {
+    static boolean searchInSorted(int arr[], int k) {
+        // Your code here
+        for(int i=0;i<arr.length;i++) {
+            if(arr[i]==k) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+------------------------------------
+Second lastest element:
+
+class Solution {
+    public int getSecondLargest(int[] arr) {
+        int a=0,b=-1;
+        for(int i:arr) {
+           a=Math.max(a,i);
+        }
+        for(int i=0;i<arr.length;i++) {
+            if(arr[i]!=a) {
+                b=Math.max(b,arr[i]);
+            }
+        }
+        return b;
+        
+        
+    }
+}
+
+
+-------------------------------------------------------
+Max consecutive Ones:
+
+
+
+class Solution {
+    public int findMaxConsecutiveOnes(int[] nums) {
+        int a=0,b=0;
+        for(int i=0;i<nums.length;i++) {
+            
+            if(nums[i]==1) {
+                a++;
+                b=Math.max(b,a);
+            }
+            else {
+                a=0;
+            }
+        }
+        return b;
+    }
+}
+
+
+
+optimal:
+
+class Solution {
+    public int findMaxConsecutiveOnes(int[] nums) {
+        int m=0,c=0;
+        for(int i=0;i<nums.length;i++) {
+            if(nums[i]==1) {
+                c++;
+            }
+            else {
+                c=0;
+            }
+            if(c>m) {
+                m=c;
+            }
+        }
+        return m;
+    }
+}
+
+-------------------------------------------------------
+Single number:
+
+brute force:
+for(int i=0;i<n;i++) {
+int num = arr[i]
+cnt =0;
+
+for(j=0;j<n;j++) {
+if(arr[j]==num) {
+i++
+}
+}
+
+if(cnt==1) return  num
+}
+
+
+
+
+
+
+
+class Solution {
+    public int singleNumber(int[] nums) {
+        if(nums.length<2) {
+            return nums[0];
+        }
+        int c=0,a=0;
+        for(int i=1;i<nums.length;i++) {
+            if(nums[c]!=nums[i]) {
+                nums[c]=nums[i];
+                c++;
+            }
+        }
+        return c;
+    }
+}
+
+
+
+by using hashing:
+
+int maxi=arr[0]
+for(i=0;i<n;i++){
+maxi=Math.maxi(maxi,arr[i])
+}
+int[] hash = new int[maxi+1]
+for(int i=0;i<n;i++) {
+hash[arr[i]]++;
+}
+for(i=0;i<n;i++) {
+if(hash[arr[i]]==1) {
+return  
+
+
+
+
+
+
+ optimal:
+
+class Solution {
+    public int singleNumber(int[] nums) {
+        int x=0;
+        for(int i:nums) {
+            x^=i;
+        }
+        return x;
+    }
+}
+
+
+
+optimal:
+
+python:
+us = 2*(sum(set(nums)))-sum(nums)
+return us
+
+-----------------------------------------------
+
+1903:largest odd number in string(leetcode);
+
+class Solution {
+    public String largestOddNumber(String num) {
+        int a;
+        a = Integer.parseInt(num); 
+            while(a!=0) {
+                if(a%2!=0) {
+                    return Integer.toString(a);
+                }   
+                a/=10;
+            }
+
+        return "";
+    
+    }
+}re
+
+
+
+optimal:
+ res=-1
+for i in range (len(num)):
+if(int(num[i]%2==1):
+res=i
+if(res!=-1):
+return str(num[0:res+1]
+return ""
+class Solution:
+    def largestOddNumber(self, num: str) -> str:
+        res=-1
+        for i in range(len(num)):
+            if(int(num[i])%2==1):
+                res=i
+        if(res!=-1):
+                return str(num[0:res+1])
+        return ""
+        
+
+
+------------------------------------------------
+
+
+
+1021. Remove Outermost Parentheses(leecode):
+
+c=0
+st=""
+for i in range(len(s)):
+	if(s[i]=="("):
+		c+=1
+	if(s[i]=="(" and c>1):
+		st+=s[i]
+	if(s[i]==")" and c>1):
+		st+=s[i]
+	if(s[i]==")"):
+	c==1
+retirn st
+
+
+java:
+
+class Solution {
+    public String removeOuterParentheses(String s) {
+       String a="";
+       int c=0;
+       for(int i=0;i<s.length();i++) {
+        char h = s.charAt(i);
+        if(h=='(') {
+            c+=1;
+        }
+        if(h=='(' && c>1) {
+            a=a+h;
+        }
+        if(h==')' && c>1) {
+            a=a+h;
+        }
+        if(h==')') {
+            c-=1;
+        }
+       }
+       return a;
+    }
+}
+
+
+-------------------------------------------------------------------------------------
+
+151. Reverse Words in a String(leetcode):
+ 
+res=""
+i=0
+n=s.length()
+while(i<n):
+	while(i<n and s[i]==' '):
+		i+1
+	if(i>=n):
+		break
+	j=j+1
+	while(j<n and s[j]!=' '):
+		j+=1
+	
+	word=s[i:j]
+	if(len(res0==0):
+		res=word
+	else:
+		res=word+" "+res
+	i=j+1
+return res
+
+
+---------------------------------------------------------------------------------
+roman to intweger
+---------------------------------------------------------------------------------
+ASSIGMENT :
+
+open step aL
+hashing 
+
+
+=========================================================================================================================================
+============================================================================================================================================
+
+04-01-2024
+
+===================================================================================================================================================
+
+>>>Searching and linkedlist :
+
+order oof time complexity
+O(1)<O(logn)<O(n)<0(nlogn)<O(n^2)<O(n^3).............O(2^n)
+ 10^4--using n2
+10^6=6*2=12cpu -not use n^2
+============================================================================
+
+>>>>Binary search-O(logn)--leetcdeo
+
+taking two pointer methods on this shifting the two pointers
+mid = low+high/2
+if(target>mid)->low = miD+1
+else->high = mid-1;
+
+code:
+class Solution {
+    public int search(int[] nums, int target) {
+        int i=0,j=nums.length-1;
+        while(i<=j) {
+            int mid = (i+j)/2;
+            if(nums[mid]==target) {
+                return mid;
+            }
+            else if(target>nums[mid]) {
+                i = mid+1;
+            }
+            else {
+                j=mid-1;
+            }
+        }
+        return -1;
+    }
+}
+
+
+
+----------------------------------------------------------------------------------------------
+
+>>>>Floor in a Sorted Array--geeksforgeeks
+Input: arr[] = [1, 2, 8, 10, 11, 12, 19], k = 5
+Output: 1
+Explanation: Largest Number less than 5 is 2 , whose index is 1 
+ente edulo tharget first china nbr kavali
+
+
+lass Solution {
+
+    static int findFloor(int[] arr, int k) {
+        // write code here
+        int l=0,h=arr.length-1;
+        int ans=-1;
+        while(l<=h) {
+            int mid = (l+h)/2;
+            if(arr[mid]<=k) {
+                ans=mid;
+                l=mid+1;
+            }
+            else {
+                h=mid-1;
+            }
+        }
+        return ans;
+    }
+}
+
+-------------------------------------------------------------------------------------------
+>>>>Ceil The Floor sorted order(coding ninga):
+
+foor ante emo = or dani highest china number
+celil antre emo=eqal small greaten then that number
+
+
+import java.util.* ;
+import java.io.*; 
+
+public class Solution {
+    public static int[] getFloorAndCeil(int[] a, int n, int x) {
+      // Wriute your code here.
+      int[] ans = {-1,-1};
+      ans[0]=floor(a,x);
+      ans[1]=ceil(a,x);
+      return ans;
+    }
+    public static int floor(int[] arr , int k) {
+       int l=0,h=arr.length-1;
+        int ans=-1;
+        while(l<=h) {
+            int mid = (l+h)/2;
+            if(arr[mid]<=k) {
+                ans=arr[mid];
+                l=mid+1;
+            }
+            else {
+                h=mid-1;
+            }
+        }
+        return ans;
+    }
+    public static int ceil(int[] arr,int k) {
+       int l=0,h=arr.length-1;
+        int ans=-1;
+        while(l<=h) {
+            int mid = (l+h)/2;
+            if(arr[mid]>=k) {
+                ans=arr[mid];
+                h=mid-1;
+            }
+            else {
+                l=mid+1;
+            }
+        }
+        return ans;
+    }
+    
+}
+------------------------
+-----------------------------
+ascending order
+
+class Solution {
+    public int[] getFloorAndCeil(int x, int[] arr) {
+        // code here
+        int a=Integer.MAX_VALUE;
+        int b=-1;
+        int[] ans = {-1,-1};
+        for(int i=0;i<arr.length;i++) {
+            if(arr[i]==x) {
+                a=arr[i];
+                b=arr[i];
+            }
+            else if(x<arr[i]) {
+                a=Math.min(a,arr[i]);
+            }	
+            else if(x>arr[i]) {
+                b=Math.max(b,arr[i]);
+            }
+        }
+        ans[0]=b;
+        if(a==Integer.MAX_VALUE) {
+            ans[1]=-1;
+        }
+        else {
+            ans[1]=a;   
+        }
+        return ans;
+        
+    }
+}
+-----------------------------------------------------------------------------------------------------
+
+LINKEDLIST:
+
+>>>Count Linked List Nodes-geeksforgeeks
+
+count how many nodes in linkedlist==O(n)
+/*
+class Node{
+    int data;
+    Node next;
+    Node(int a){  data = a; next = null; }
+}*/
+
+class Solution {
+    // Function to count nodes of a linked list.
+    public int getCount(Node head) {
+        // code here
+        Node temp=head;
+        int count=0;
+        while(temp!=null) {
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
+}
+.>>>cobvert linkedlist to array
+
+/*
+class Node{
+    int data;
+    Node next;
+    Node(int a){  data = a; next = null; }
+}*/
+
+class Solution {
+    // Function to count nodes of a linked list.
+    public int getCount(Node head) {
+        // code here
+        Node temp=head;
+int a[] new int[9];
+        int count=0;
+        while(temp!=null) {
+a[i]=temp.val;
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
+}
+
+
+---------------------------------------------------------------------------------------------------------------
+>>> Search in Linked List - geeksforgeeks
+ Node temp=head;
+        while(temp!=null) {
+            if(key==temp.value) {
+                return true;
+            }
+            temp = temp.next;
+        }
+        return false;;
+        
+    }
+-------------------------------------------------------------------------------------------------------------------
+>>>>206. Reverse Linked List - leetcode
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode reverseList(ListNode head) {
+      ListNode temp = head;
+      ListNode prev= null;
+      ListNode next1=null;
+      while(temp!=null) {
+            next1 = temp.next;
+            temp.next=prev;
+            prev= temp;
+            temp=next1;
+        }
+        return prev;
+    }
+}
+
+-----------------------------------------------------------------------------------------------------------------
+
+>>>>>141. Linked List Cycle(leetcode)
+
+/**
+ * Definition for singly-linked list.
+ * class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode(int x) {
+ *         val = x;
+ *         next = null;
+ *     }
+ * }
+ */
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+        if(head==null) return false;
+        ListNode slow=head;
+        ListNode fast = head;
+        while(fast.next!=null && fast.next.next!=null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if(slow==fast) {
+                return true;
+            }
+               
+        }
+        return false;
+    }
+
+BRUTE FORCE METHOD :
+python:
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, x):
+#         self.val = x
+#         self.next = None
+
+class Solution:
+    def hasCycle(self, head: Optional[ListNode]) -> bool:
+        while head:
+            if head.val=='a':
+                return True
+            head.val='a'
+            head=head.next
+        return False
+        
+}
+In java
+
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+
+        int a = Integer.MAX_VALUE;
+        while(head!=null) {
+            if(head.val==a) {
+                return true;
+            }
+            head.val=a;
+            head=head.next;
+        }
+        return false;
+        
+    }
+}
+
+
+----------------------------------------------------------------------------------------------------------------
+
+
+Add 1 to a Linked List Number
+ geeksforgeeks 
+
+/*
+class Node{
+    int data;
+    Node next;
+
+    Node(int x){
+        data = x;
+        next = null;
+    }
+}
+*/
+
+class Solution {
+    public Node addOne(Node head) {
+        // code here.
+       head=reverse(head);
+       head=addutil(head);
+       return reverse(head);
+       
+    }
+    sttaic Node reverse(Node head) {
+        Node prev = null;
+        Node current =head;
+        Node next;
+        while(cuurent1=null) {
+            next = current.next;
+            current.next = prev;
+            prev = current;
+            current=next;
+        }
+        return prev;
+    }
+    static Node addutil(Node head) {
+        Node res=head;
+        Node temp = null,prev=null;
+        int carry=1;//Start will carry =1(adding 1)
+        while(head!=null) {
+            int sum = carry+head.data;
+            carry = (sum>=0)?1:0;
+            head.data=sum%10;
+            
+        }
+    }
+    
+    
+}
+
+---------------------------------------------------------------------------------------------------------------
+>>>strack,queuse,heaps,array,stack,patterns, maths
+>>>
+for placemnt relates topics:
+
+--Atrrays
+--strings
+--stacks
+--heaps
+--queues
+--patterns
+--maths tcs(9lpa)
+

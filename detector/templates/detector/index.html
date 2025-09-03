@@ -1,0 +1,323 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Malware Detection Scanner</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(rgba(180, 180, 193, 0.95), rgba(10, 10, 35, 0.95));
+      background-size: cover;
+      background-position: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .upload-container {
+      background: #8181d2ee;
+      padding: 40px 30px;
+      border-radius: 14px;
+      box-shadow: 0 0 30px rgba(138, 208, 208, 0.25);
+      width: 90%;
+      max-width: 550px;
+      text-align: center;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .logo-title img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .logo-title h1 {
+      font-size: 1.8rem;
+      color: #00fff7;
+      margin: 0;
+      text-shadow: 0 0 10px #00fff7;
+    }
+
+    .upload-image {
+      width: 100%;
+      max-height: 160px;
+      object-fit: contain;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 10px #00f2ff66);
+    }
+
+    input[type="file"] {
+      padding: 10px;
+      background-color: #8787dc;
+      border: 2px dashed #00fff7;
+      color: #ffffff;
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    input[type="file"]::file-selector-button {
+      background-color: #00cfc7;
+      color: #d79595;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+      background-color: #00aaa0;
+    }
+
+    button[type="submit"] {
+      background-color: #00fff7;
+      color: #cc9090;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+      box-shadow: 0 0 10px #00fff7;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #00d5cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="upload-container">
+    <div class="logo-title">
+      <img src="https://cdn-icons-png.flaticon.com/512/1049/1049206.png" alt="Malware Icon">
+      <h1>Malware Scanner</h1>
+    </div>
+
+    <img class="upload-image" src="https://cdn-icons-png.flaticon.com/512/1055/1055646.png" alt="Scan File">
+
+    <form method="post" enctype="multipart/form-data" action="/analyze/">
+      {% csrf_token %}
+      <input type="file" name="file" required>
+      <button type="submit">🔍 Scan File</button>
+    </form>
+  </div>
+</body>
+</html> -->
+
+
+
+<!-- <-- 2nd page--> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Malware Detection Scanner</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(rgba(180, 180, 193, 0.95), rgba(10, 10, 35, 0.95));
+      background-size: cover;
+      background-position: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: #8181d2ee;
+      padding: 40px 30px;
+      border-radius: 14px;
+      box-shadow: 0 0 30px rgba(138, 208, 208, 0.25);
+      width: 90%;
+      max-width: 550px;
+      text-align: center;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .logo-title img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .logo-title h1 {
+      font-size: 1.8rem;
+      color: #00fff7;
+      margin: 0;
+      text-shadow: 0 0 10px #00fff7;
+    }
+
+    .upload-image {
+      width: 100%;
+      max-height: 160px;
+      object-fit: contain;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 10px #00f2ff66);
+    }
+
+    input[type="file"], input[type="text"], input[type="password"] {
+      padding: 10px;
+      background-color: #8787dc;
+      border: 2px dashed #00fff7;
+      color: #ffffff;
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    input[type="file"]::file-selector-button {
+      background-color: #00cfc7;
+      color: #d79595;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    input[type="file"]::file-selector-button:hover {
+      background-color: #00aaa0;
+    }
+
+    button[type="submit"] {
+      background-color: #00fff7;
+      color: #cc9090;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+      box-shadow: 0 0 10px #00fff7;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #00d5cc;
+    }
+
+    .tab-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-buttons button {
+      background-color: #00cfc7;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .tab-buttons button.active {
+      background-color: #00aaa0;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo-title">
+      <img src="https://cdn-icons-png.flaticon.com/512/1049/1049206.png" alt="Malware Icon">
+      <h1>Malware Scanner</h1>
+    </div>
+
+    {% if not user.is_authenticated %}
+      <!-- Tabs for Login / Signup -->
+      <div class="tab-buttons" style="display: flex; gap: 10px;">
+        <button id="loginTab" class="active" onclick="showForm('login')">Sign In</button>
+        <button id="signupTab" onclick="showForm('signup')">Sign Up</button>
+      </div>
+
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" method="post" action="/login/">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Enter Username" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <button type="submit">🔑 Login</button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signupForm" class="hidden" method="post" action="/signup/">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Choose Username" required>
+        <input type="password" name="password1" placeholder="Enter Password" required>
+        <input type="password" name="password2" placeholder="Confirm Password" required>
+        <button type="submit">📝 Sign Up</button>
+      </form>
+    {% endif %}
+
+    <!-- UPLOAD FORM (only visible when logged in) -->
+    <!-- UPLOAD FORM (only visible when logged in) -->
+{% if user.is_authenticated %}
+  <img class="upload-image" src="https://cdn-icons-png.flaticon.com/512/1055/1055646.png" alt="Scan File">
+
+  <div style="display: flex; gap: 10px; align-items: flex-start; justify-content: center; flex-wrap: wrap;">
+    
+    <form method="post" enctype="multipart/form-data" action="/analyze/" style="display: flex; flex-direction: column; gap: 5px; width: 220px;">
+      {% csrf_token %}
+      <input type="file" name="file" required>
+      <button type="submit">🔍 Scan File</button><br>
+    </form>
+
+    <form method="post" action="/logout/" style="display: flex; align-items: center; height: fit-content;">
+      {% csrf_token %}
+      <br><button type="submit" style="height: 38px;">🚪 Logout</button>
+    </form>
+
+  </div>
+{% endif %}
+
+
+  </div>
+
+  <script>
+    function showForm(type) {
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('signupForm').classList.add('hidden');
+      document.getElementById('loginTab').classList.remove('active');
+      document.getElementById('signupTab').classList.remove('active');
+
+      if (type === 'login') {
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('loginTab').classList.add('active');
+      } else {
+        document.getElementById('signupForm').classList.remove('hidden');
+        document.getElementById('signupTab').classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
